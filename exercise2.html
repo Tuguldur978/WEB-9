@@ -1,1 +1,47 @@
-   <!-- Write your code here -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exercise 2 - Add Numbered Boxes</title>
+
+    <style>
+        .box {
+            width: 175px;
+            height: 175px;
+            background-color: lightcoral;
+            margin: 17px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 35px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button onclick="addBox()">Add Box</button>
+
+    <div id="container"></div>
+
+    <script>
+        let count = 0;
+
+        function addBox() {
+            count++;
+
+            let box = document.createElement("div");
+
+            box.className = "box";
+            box.innerHTML = count;
+
+            box.onclick = function() {
+                box.remove();
+            };
+
+            document.getElementById("container").appendChild(box);
+        }
+    </script>
+
+</body>
+</html>
