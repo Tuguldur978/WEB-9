@@ -1,1 +1,48 @@
-        <!-- Write your code here -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add and Remove Box</title>
+
+    <style>
+        .box {
+            width: 175px;
+            height: 175px;
+            background-color: lightcoral;
+            margin: 17px;
+            display: inline-block;
+            vertical-align: top;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        button {
+            font-size: 20px;
+            padding: 5px 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button onclick="addBox()">Add Box</button>
+
+    <div id="container"></div>
+
+    <script>
+        function addBox() {
+            let box = document.createElement("div");
+
+            box.className = "box";
+            box.innerHTML = "Click to remove";
+
+            box.onclick = function() {
+                box.remove();
+            };
+
+            document.getElementById("container").appendChild(box);
+        }
+    </script>
+
+</body>
+</html>
